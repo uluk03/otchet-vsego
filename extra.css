@@ -1,0 +1,14 @@
+/* Добавь в index.html после style.css: <link rel="stylesheet" href="extra.css"> */
+.release-notes { max-width: 520px; margin: 0 auto 25px; color: #d1e5d8; font-size: 14px; line-height: 1.6; }
+.install-note { background: #fff8e6; border: 1px solid #f0dca4; color: #5c4a12; border-radius: 12px; padding: 18px 20px; margin-top: 25px; line-height: 1.6; font-size: 14px; }
+.faq { padding: 0 0 100px; }
+.faq-list { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+.faq details { background: #fff; border: 1px solid #e8eee9; border-radius: 12px; padding: 18px 20px; }
+.faq summary { cursor: pointer; font-weight: bold; }
+.faq details p { color: #5d6b62; line-height: 1.7; margin-top: 12px; font-size: 15px; }
+.footer a { color: #8fe0b2; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #35cf80; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}

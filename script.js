@@ -1,30 +1,41 @@
+const fallbackUrl = "downloads/app-release.apk";
 
-const apkUrl = "downloads/app-release.apk";
+async function loadRelease() {
+    const versionEl = document.getElementById("version");
+    const sizeEl = document.getElementById("fileSize");
+    const notesEl = document.getElementById("notes");
+    const button = document.getElementById("downloadBtn");
 
-async function getFileInfo() {
-    const sizeElement = document.getElementById("fileSize");
-    const versionElement = document.getElementById("version");
+    let apkUrl = fallbackUrl;
 
     try {
-        const response = await fetch(apkUrl, { method: "HEAD" });
+        const res = await fetch("version.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("version.json не найден");
+        const data = await res.json();
 
-        if (!response.ok) {
-            throw new Error("Файл не найден");
+        if (data.url) {
+            apkUrl = data.url;
+            button.href = data.url;
         }
-
-        const size = response.headers.get("content-length");
-
-        if (size) {
-            const mb = (Number(size) / (1024 * 1024)).toFixed(2);
-            sizeElement.textContent = `Размер: ${mb} MB`;
+        versionEl.textContent = "Версия: " + data.versionName;
+        if (data.notes) {
+            notesEl.textContent = "Что нового: " + data.notes;
+            notesEl.hidden = false;
         }
-
     } catch (error) {
-        sizeElement.textContent = "Формат: APK";
         console.error(error);
+        versionEl.textContent = "Версия: актуальная";
     }
 
-    versionElement.textContent = "Версия: 1.0";
+    try {
+        const res = await fetch(apkUrl, { method: "HEAD" });
+        const size = res.headers.get("content-length");
+        if (res.ok && size) {
+            sizeEl.textContent = "Размер: " + (Number(size) / 1048576).toFixed(1) + " МБ";
+        }
+    } catch (error) {
+        console.error(error);
+    }
 }
 
-getFileInfo();
+loadRelease();
